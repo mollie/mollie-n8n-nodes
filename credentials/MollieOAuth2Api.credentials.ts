@@ -50,8 +50,7 @@ export class MollieOAuth2Api implements ICredentialType {
 			displayName: 'Client ID',
 			name: 'clientId',
 			type: 'string',
-			default: 'app_kMFXHdtHbXEoGsHQNCWZDXwx',
-			required: true,
+			default: '',
 			description: 'OAuth2 Client ID from your Mollie App. Create your app at: https://www.mollie.com/dashboard/developers/applications',
 		},
 		{
@@ -61,8 +60,7 @@ export class MollieOAuth2Api implements ICredentialType {
 			typeOptions: {
 				password: true,
 			},
-			default: 'cSzFvSgJscDDnVddx5GTSmbwd2KxH37BGGmngvrf',
-			required: true,
+			default: '',
 			description: 'OAuth2 Client Secret from your Mollie App',
 		},
 		{

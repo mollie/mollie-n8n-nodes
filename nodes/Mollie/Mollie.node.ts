@@ -1,7 +1,7 @@
 import {
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
+	NodeConnectionTypes,
 	ILoadOptionsFunctions,
 	INodePropertyOptions,
 } from 'n8n-workflow';
@@ -20,21 +20,8 @@ export class Mollie implements INodeType {
 		defaults: {
 			name: 'Mollie',
 		},
-		inputs: ['main' as NodeConnectionType],
-		outputs: ['main' as NodeConnectionType],
-		codex: {
-			categories: ['Finance & Accounting'],
-			subcategories: {
-				'Finance & Accounting': ['Payment Processing'],
-			},
-			resources: {
-				primaryDocumentation: [
-					{
-						url: 'https://docs.mollie.com',
-					},
-				],
-			},
-		},
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: 'mollieApi',

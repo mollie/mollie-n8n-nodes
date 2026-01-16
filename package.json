@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-mollie",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "n8n node for Mollie payment API with OAuth and API Key authentication",
   "keywords": [
     "n8n-community-node-package",
@@ -45,7 +45,6 @@
     "eslint": "^8.0.0",
     "eslint-plugin-n8n-nodes-base": "^1.0.0",
     "gulp": "^4.0.2",
-    "n8n-workflow": "^1.0.0",
     "prettier": "^2.0.0",
     "typescript": "^4.0.0"
   },
