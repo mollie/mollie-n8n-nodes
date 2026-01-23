@@ -1,6 +1,6 @@
 {
 	"name": "@mollie/n8n-nodes-mollie",
-	"version": "1.0.9",
+	"version": "1.1.0",
 	"description": "n8n node for Mollie payment API with OAuth and API Key authentication",
 	"keywords": [
 		"n8n-community-node-package",
@@ -11,7 +11,8 @@
 	"license": "MIT",
 	"homepage": "https://docs.mollie.com/reference/authentication",
 	"author": {
-		"name": "mollie"
+		"name": "mollie",
+		"email": "integrations@mollie.com"
 	},
 	"repository": {
 		"type": "git",
