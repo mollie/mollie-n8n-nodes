@@ -426,6 +426,56 @@ export class Mollie implements INodeType {
 							},
 						},
 					},
+					{
+						name: 'Get Many',
+						value: 'getAll',
+						description: 'Get many payment links',
+						action: 'Get many payment links',
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/v2/payment-links',
+							},
+							output: {
+								postReceive: [
+									{
+										type: 'rootProperty',
+										properties: {
+											property: '_embedded.payment_links',
+										},
+									},
+								],
+							},
+							send: {
+								preSend: [
+									async function (this, requestOptions) {
+										const limitParam = this.getNodeParameter('limit', 0);
+										const limit = limitParam ? Number(limitParam) : 100;
+										const fromParam = this.getNodeParameter('from', 0) as string;
+										const authentication = this.getNodeParameter('authentication', 0) as string;
+
+										requestOptions.qs = requestOptions.qs || {};
+										requestOptions.qs.limit = limit;
+
+										if (fromParam) {
+											requestOptions.qs.from = fromParam;
+										}
+
+										// Only include testmode for OAuth2 - read from credential
+										if (authentication === 'oAuth2') {
+											const credentials = await this.getCredentials('mollieOAuth2Api');
+											const testMode = credentials.testMode === true;
+											if (testMode) {
+												requestOptions.qs.testmode = true;
+											}
+										}
+
+										return requestOptions;
+									},
+								],
+							},
+						},
+					},
 				],
 				default: 'create',
 			},
@@ -1267,6 +1317,52 @@ export class Mollie implements INodeType {
 				},
 				default: '',
 				description: 'The date and time when the payment link expires',
+			},
+			// Get Many Payment Links parameters
+			{
+				displayName: 'Return All',
+				name: 'returnAll',
+				type: 'boolean',
+				displayOptions: {
+					show: {
+						resource: ['paymentLink'],
+						operation: ['getAll'],
+					},
+				},
+				default: false,
+				description: 'Whether to return all results or only up to a given limit',
+			},
+			{
+				displayName: 'Limit',
+				name: 'limit',
+				type: 'number',
+				displayOptions: {
+					show: {
+						resource: ['paymentLink'],
+						operation: ['getAll'],
+						returnAll: [false],
+					},
+				},
+				typeOptions: {
+					minValue: 2,
+					maxValue: 250,
+				},
+				default: 50,
+				description: 'Max number of results to return',
+			},
+			{
+				displayName: 'From',
+				name: 'from',
+				type: 'string',
+				displayOptions: {
+					show: {
+						resource: ['paymentLink'],
+						operation: ['getAll'],
+					},
+				},
+				default: '',
+				placeholder: 'pl_4Y0eZitmBnQ6IDoMqZQKh',
+				description: 'Provide a payment link ID to start the result set from that item onwards',
 			},
 		],
 	};

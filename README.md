@@ -181,6 +181,40 @@ Retrieve a single payment by ID.
 **Output:**
 Returns a single payment object with the same fields as described in "Get Many".
 
+### Payment Link
+
+#### Create
+Create a new payment link.
+
+**Parameters:**
+- **Description**: A description of the payment link
+- **Amount**: The amount in the selected currency
+- **Currency**: The currency for the payment (EUR, USD, GBP, etc.)
+- **Profile** (OAuth2 only): The profile this payment link belongs to
+- **Redirect URL** (optional): The URL to redirect to after payment
+- **Webhook URL** (optional): URL for payment status webhooks
+- **Expires At** (optional): The date and time when the payment link expires
+
+**Output:**
+Returns a payment link object with fields including:
+- `id` - Mollie payment link ID
+- `description` - Payment link description
+- `amount` - Payment amount object
+- `redirectUrl` - Redirect URL after payment
+- `webhookUrl` - Webhook URL for status updates
+- `_links.paymentLink` - The shareable payment link URL
+
+#### Get Many
+Retrieve a list of payment links.
+
+**Parameters:**
+- **Return All**: Whether to return all results or limit to a specific number
+- **Limit**: Maximum number of payment links to return (2-250, default: 50)
+- **From** (optional): Provide a payment link ID to start the result set from that item onwards (for pagination)
+
+**Output:**
+Returns an array of payment link objects.
+
 ## Compatibility
 
 - Requires n8n version 0.198.0 or later
@@ -225,9 +259,6 @@ When Test Account is enabled, all API requests will include `testmode=true`, ens
 
 This node is designed to be extended with additional operations. Planned future operations include:
 
-- **Create Payment** - Create a new payment
-- **Create Payment Link** - Generate a payment link
-- **Create Refund** - Refund a payment
 - **Customer Operations** - Manage customers
 - **Subscription Operations** - Manage subscriptions
 - **Order Operations** - Manage orders
